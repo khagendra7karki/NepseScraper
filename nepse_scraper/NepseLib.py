@@ -171,6 +171,11 @@ class _Nepse:
             url=f"{self.api_end_points['debenture_and_bond_url']}?type={bond_type}",
         )
 
+    def getDebentures(self):
+        """Listed corporate debentures. Dates are BS strings; couponRate is a string like "7% "."""
+        # Only "debenture" returns these; any unknown type silently gives government bonds.
+        return self.getDebenturesAndBonds("debenture")
+
     def getMarginList(self):
         return self.requestGETAPI(
             url=self.api_end_points["margin_list_url"],
