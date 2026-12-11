@@ -166,6 +166,12 @@ class _Nepse:
             url=self.api_end_points["top_losers_url"],
         )
 
+    def getMarginTrades(self, size=1000):
+        """Margin trades report. Server pages at 20 by default; size=1000 returns all rows."""
+        return self.requestGETAPI(
+            url=f"{self.api_end_points['margin_trades_url']}?size={size}",
+        )
+
     def getDebenturesAndBonds(self, bond_type="govBonds"):
         return self.requestGETAPI(
             url=f"{self.api_end_points['debenture_and_bond_url']}?type={bond_type}",

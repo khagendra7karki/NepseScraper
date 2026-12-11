@@ -1,6 +1,7 @@
 {
     "price_volume_url": "/api/nots/securityDailyTradeStat/58",
     "summary_url": "/api/nots/market-summary/",
+    "margin_trades_url": "/api/margin/trades-report",
     "debenture_and_bond_url": "/api/nots/company/debentureAndBond",
     "margin_list_url": "/api/nots/company/margin-list",
     "supply_demand_url": "/api/nots/nepse-data/supplydemand",
