@@ -166,11 +166,17 @@ class _Nepse:
             url=self.api_end_points["top_losers_url"],
         )
 
-    def getMarginTrades(self, size=1000):
-        """Margin trades report. Server pages at 20 by default; size=1000 returns all rows."""
-        return self.requestGETAPI(
-            url=f"{self.api_end_points['margin_trades_url']}?size={size}",
-        )
+    def getMarginTrades(self, size=1000, business_date=None):
+        """Margin trades report. Server pages at 20 by default; size=1000 returns all rows.
+
+        business_date ("YYYY-MM-DD") selects a past report (history from 2026-11-27);
+        default is the latest published day. Reports land a day or more late, so an
+        unpublished or non-trading date returns no rows.
+        """
+        url = f"{self.api_end_points['margin_trades_url']}?size={size}"
+        if business_date:
+            url += f"&businessDate={business_date}"
+        return self.requestGETAPI(url=url)
 
     def getDebenturesAndBonds(self, bond_type="govBonds"):
         return self.requestGETAPI(
